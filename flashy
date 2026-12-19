@@ -67,7 +67,7 @@ useadb=false
 # set empty builddir to start
 builddir=''
 # nightly url base directory
-nightlyurl="https://release.asteroidos.org/2.0"
+nightlyurl="https://release.asteroidos.org/nightlies/"
 
 function showHelp {
     showVersion
