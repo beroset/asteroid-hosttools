@@ -67,7 +67,7 @@ function getParts {
     # which are the names of the partitions on the watch.
     # Lines look like this:
     #     /dev/mmcblk0p21 199776 65536 boot
-    sfdisk -l -o Device,Start,Sectors,Name "${imagefile}" | awk '/'"${imagefile}"'[^:]/{gsub(/'"${imagefile}"'/,"/dev/mmcblk0p"); print}'
+    sfdisk -l -o Device,Start,Sectors,Name "$imagefile" | awk -v imagefile="$imagefile" '$0 ~ (imagefile "[^:]") { gsub(imagefile, "/dev/mmcblk0p"); print }'
 }
 
 function findPart {
