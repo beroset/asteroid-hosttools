@@ -79,7 +79,7 @@ function pushFiles {
     local sourcedir="$2"
     local destdir="$3"
     if [ "${ADB}" = true ] ; then
-        if [ "${user}" != "root" ] && [[ "${destdir::1}" != '/' ]] ; then
+        if [[ "${destdir::1}" != '/' ]] ; then
             destdir="/home/${user}/${destdir}"
         fi
         adb ${TRANSPORT_ID} push ${sourcedir} "${destdir}"
@@ -195,7 +195,7 @@ function restoreSettings {
     pushd "${backupdir}/ceresconfig" || exit
     pushFiles "ceres" "*" "/home/ceres/.config/"
     cd "../connman" || exit
-    pushFiles "root" "*" "/var/lib/connman"
+    pushFiles "root" "*" "/var/lib/connman/."
     cd ".." || exit
     pushFiles "ceres" "dconf_backup.txt" "/home/ceres"
     doWatchCommand "ceres" "dconf load / < dconf_backup.txt"
