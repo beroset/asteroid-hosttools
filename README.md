@@ -30,7 +30,7 @@ If you want to just use files from the nightly build, the script will automatica
 ### Options
 The program options are currently:
 ```
-flashy v1.2
+flashy v1.4
 ./flashy codename [option]
 Deploy AsteroidOS binary image to a watch.
 
@@ -76,7 +76,7 @@ This tool allows a user to easily save and restore the original disk image for a
 ### Options
 The program options are currently:
 ```
-watch-image v1.2
+watch-image v1.4
 ./watch-image codename [option]
 Save/restore boot partition from watch running AsteroidOS.  By default, uses
 "SSH Mode" but can also use "ADB Mode."
@@ -85,12 +85,17 @@ Available options:
 -d or --dissect     separates previously saved image into one file per partition
 -h or --help        prints this help screen and quits
 -a or --adb         uses ADB command to communicate with watch
+-p or --port        specifies a port to use for ssh and scp commands
+-l or --listpart    lists partition names in image file
+-R or --remote      specifies the remote (watch)  name or address for ssh and scp commands
 -i or --image FN    uses FN as the file name of the image
 -r or --restore     restore the boot partition of the watch
 -s or --save        save the entire watch image (may be 4G or more!)
 -q or --quiet       don't emit messages describing the action
 -N or --dryrun      don't actually flash, just show what would happen
 -v or --version     displays the version of this program
+-w or --writepart   writes the named partion to the watch
+-y or --recovery    restore the recovery partition of the watch
 
 ```
 
@@ -154,7 +159,7 @@ This is a multi-use utility to do various things on an AsteroidOS watch.  For ex
 The program options are currently:
 
 ```
-watch-util v1.2
+watch-util v1.4
 ./watch-util [option] [command...]
 Utility functions for AsteroidOS device.  By default, uses "SSH Mode"
 but can also use "ADB Mode."
@@ -163,8 +168,9 @@ Available options:
 -h or --help    prints this help screen and quits
 -a or --adb     uses ADB command to communicate with watch
 -p or --port    specifies a port to use for ssh and scp commands
--r or --remote  specifies the remote (watch)  name or address for ssh and scp commands
 -q or --qemu    communicates with QEMU emulated watch (same as -r localhost -p 2222 )
+-r or --remote  specifies the remote (watch)  name or address for ssh and scp commands
+-t or --transport when used with ADB mode, specifies the transport id
 -v or --version displays the version of this program
 
 Available commands:
@@ -185,6 +191,7 @@ routing         sets up the routing to go through the local host and DNS 1.1.1.1
 pushface WF     pushes the named watchface to the watch (point to WF directory)
 watchface WF    sets the active watchface to the named watchface
 screen on|off   sets the screen always on or normal mode
+
 ```
 
 ### Examples
